@@ -85,6 +85,7 @@ double Reprojection::calc_reprojection_error(const Eigen::Vector3d& point_3D_est
     }
 
     double somme_erreurs = 0.0;
+    int nb_valides = 0;
 
     for (const auto& obs : observations) {
         if (obs.vue_index < 0 || obs.vue_index >= static_cast<int>(vues.size())) {
@@ -94,9 +95,14 @@ double Reprojection::calc_reprojection_error(const Eigen::Vector3d& point_3D_est
         Eigen::Vector2d pixel_reprojete = this->vue_projeter(point_3D_estime, vues[obs.vue_index]);
         double err = (pixel_reprojete - obs.pixel).norm();
 
-        std::cout << "  erreur Vue " << obs.vue_index << " = " << err << " px" << std::endl;
+        std::cout << "  erreur Vue " << (obs.vue_index + 1) << " = " << err << " px" << std::endl;
         somme_erreurs += err;
+        ++nb_valides;
     }
 
-    return somme_erreurs / static_cast<double>(observations.size());
+    if (nb_valides == 0) {
+        return -1.0;
+    }
+
+    return somme_erreurs / static_cast<double>(nb_valides);
 }

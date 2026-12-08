@@ -1,0 +1,2 @@
+// fichier vide pour l'instant, il finira probablement par être le fichier contenant le main
+// pour l'instant on va faire les choses à ma façon avec un fichier main/ un fichier pour chaque classe et un fichier implémentation pour chaque classe
